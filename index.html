@@ -37,7 +37,6 @@ h2 span,.mut{color:var(--soft)}
 .cta:active,.bar .buy:active{transform:scale(.97)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
 ::selection{background:#9a643040}
-.cta.soon{margin:0;cursor:default}
 .cta span{height:28px;padding:0 11px;border-radius:999px;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:12px}
 
 /* floating top pill */
@@ -72,8 +71,7 @@ body[data-hero="3"] .hero .giant{color:#f1e9de}
 body[data-hero="3"] .hero{padding-bottom:clamp(40px,8svh,90px);margin:0 var(--g);border-radius:0 0 32px 32px}
 body[data-hero="3"] .hbg{border-radius:0 0 32px 32px;overflow:hidden}
 .hv3{background:radial-gradient(70% 55% at 50% 0%,#3d2e21 0%,#1b1511 60%,#140f0c 100%)}
-.hv3 .rise{position:absolute;left:50%;bottom:-38%;width:max(200px,min(330px,30vw));translate:-50% 0;border-radius:52px;padding:9px;background:#0f0c0a;box-shadow:0 0 0 1.5px #6e6054 inset,0 -30px 120px #ffb51c1c,0 60px 120px #000c}
-.hv3 .rise img{width:100%;border-radius:44px}
+.hv3 .rise{--pw:max(200px,min(330px,30vw));top:auto;bottom:-38%;translate:-50% 0;box-shadow:0 0 0 1.5px #6e6054 inset,0 0 0 calc(var(--pw) * .008) #2a221c,0 -30px 120px #ffb51c1c,0 60px 120px #000c}
 .hv3 .stars{position:absolute;inset:0}
 .bar .buy span:last-child{opacity:.75}
 .hv3 .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f1e9de}
@@ -157,6 +155,8 @@ body[data-hero="3"] .hbg{border-radius:0 0 32px 32px;overflow:hidden}
 .night{margin:clamp(90px,16svh,170px) var(--g) 0;border-radius:32px;background:radial-gradient(120% 80% at 50% 0%,#3a2c20 0%,#1a1410 55%,#120e0b 100%);color:#f1e9de;overflow:hidden}
 .nin{padding:clamp(70px,12svh,120px) 16px 0;text-align:center}
 .night h2 span{color:#a89c90}
+.more{margin-top:34px}
+.night .cta{background:#f1e9de;color:var(--ink)}
 .trio{position:relative;height:clamp(420px,62svh,620px);margin-top:clamp(40px,7svh,70px)}
 .trio .phone{--pw:min(250px,19vw,28svh);top:auto;bottom:-14%;translate:-50% 0;box-shadow:0 0 0 1.5px #6e6054 inset,0 0 0 calc(var(--pw) * .008) #2a221c,0 40px 80px #000a}
 .trio .mid{--pw:min(290px,22vw,33svh);z-index:2;bottom:-8%}
@@ -181,20 +181,20 @@ body[data-hero="3"] .hbg{border-radius:0 0 32px 32px;overflow:hidden}
 <div class="bar" id="bar">
   <div class="t"><span>heimark<i></i></span><button id="mbtn" aria-label="Menu" aria-expanded="false">⋯</button></div>
   <div class="menu" id="menu"><a href="#story">How it works</a><a href="#faq">FAQ</a><a href="/privacy">Privacy</a><a href="/support">Support</a></div>
-  <a class="buy" href="#end"><span>Get Heimark</span><span>Free</span></a>
+  <a class="buy" href="https://apps.apple.com/us/app/heimark/id6835237127"><span>Download on the App Store</span><span>Free</span></a>
 </div>
 
 <section class="hero c" id="hero">
   <div class="hbg" id="hbg">
     <div class="hv hv1" id="hv1"></div>
     <div class="hv hv2" id="hv2"></div>
-    <div class="hv hv3"><div class="stars" id="stars"></div><div class="rise" id="rise"><img src="assets/site/dark-today.jpg" alt=""></div></div>
+    <div class="hv hv3"><div class="stars" id="stars"></div><div class="phone rise" id="rise"><div class="scr"><img src="assets/site/dark-today.jpg" alt=""></div></div></div>
     <div class="hv hv4" id="hv4"></div>
   </div>
   <div class="icon" data-rise><img src="assets/site/appicon.png" alt="Heimark app icon"></div>
   <h1 data-rise=".06">Your rentals, remembered for you.</h1>
   <p data-rise=".12">Walk each place once. Then tell Heimark what you did, and ask it anything.</p>
-  <a class="cta" href="#end" data-rise=".18">Get Heimark <span>Free</span></a>
+  <a class="cta" href="https://apps.apple.com/us/app/heimark/id6835237127" data-rise=".18">Available now on the App Store <span>Free</span></a>
   <div class="giant" id="g1"></div>
 </section>
 
@@ -234,11 +234,13 @@ body[data-hero="3"] .hbg{border-radius:0 0 32px 32px;overflow:hidden}
     <div class="save"><b data-n="0">0</b><i>texts to dig through</i><p>when a guest asks how something works. Just ask Heimark.</p></div>
     <div class="save"><b data-n="1">0</b><i>sentence</i><p>to log a job. Say what you did and it’s saved with the right appliance.</p></div>
   </div>
+  <a class="cta more" href="https://apps.apple.com/us/app/heimark/id6835237127" data-rise>Download on the App Store <span>Free</span></a>
 </section>
 
 <section class="night" id="night">
   <div class="nin">
     <h2 data-rise>Beautiful after dark, too.<br><span>Heimark follows your iPhone into dark mode,<br>for the late check-ins and the 11 p.m. messages.</span></h2>
+    <a class="cta more" href="https://apps.apple.com/us/app/heimark/id6835237127" data-rise=".06">Download on the App Store <span>Free</span></a>
     <div class="trio" id="trio"><div class="glow"></div>
       <div class="phone tp"><div class="scr"><img src="assets/site/dark-properties.jpg" alt="Heimark Properties in dark mode"></div></div>
       <div class="phone tp mid"><div class="scr"><img src="assets/site/dark-today.jpg" alt="Heimark Today in dark mode"></div></div>
@@ -260,7 +262,7 @@ body[data-hero="3"] .hbg{border-radius:0 0 32px 32px;overflow:hidden}
 <section class="end c" id="end">
   <div class="icon" data-rise><img src="assets/site/appicon.png" alt=""></div>
   <h2 data-rise=".06">Walk it once. Ask it anything.<br><span>Get your evenings back.</span></h2>
-  <p class="cta soon" data-rise=".12">Coming soon to the App Store <span>Free</span></p>
+  <a class="cta" href="https://apps.apple.com/us/app/heimark/id6835237127" data-rise=".12">Download on the App Store <span>Free</span></a>
 </section>
 
 <footer class="foot" id="foot">
@@ -391,8 +393,10 @@ const SP = new Follow(0, 'default'), stepF = new Follow(0, 'default');
 let step = 0;
 function sizePhone() {
   const ph = $('#panel').clientHeight, small = innerWidth < 760;
-  const pw = Math.min(small ? 200 : 290, (ph - (small ? 200 : 80)) / 2.23);
+  // phones: the heading sits at 104-150px and the caption fills the bottom ~100px, so the phone lives between them
+  const pw = Math.min(small ? 200 : 290, (ph - (small ? 270 : 80)) / 2.13);
   $('#phone').style.setProperty('--pw', pw + 'px');
+  $('#phone').style.top = small ? (ph + 60) / 2 + 'px' : '';
 }
 sizePhone(); addEventListener('resize', sizePhone);
 onFrame(t => {
@@ -473,7 +477,7 @@ onFrame(t => askEls.forEach(a => { const v = a.f.at(t); a.e.style.transform = `t
 // ---------- faq ----------
 const QA = [
   ['What is Heimark?', 'A memory for the places you host. It keeps every appliance, fix and reminder for each rental in one calm app.'],
-  ['Which platforms is Heimark on?', 'iPhone first, in light and dark mode. It’s coming soon to the App Store.'],
+  ['Which platforms is Heimark on?', 'iPhone first, in light and dark mode. Get it free on the App Store.'],
   ['How much does Heimark cost?', 'Free for your first rental, with up to 5 appliances. Heimark is $39.99 a year or $4.99 a month for 2 rentals. Host covers 3 or 10. New subscribers get 2 weeks free.'],
   ['How long does setup take?', 'One walk through the rental. Snap the sticker on each appliance and Heimark reads it while you keep going.'],
   ['Does it connect to Airbnb?', 'Not yet. Heimark keeps the house side of hosting: what’s in it and what it needs.'],
