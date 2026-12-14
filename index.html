@@ -97,9 +97,11 @@ body[data-hero="3"] .hbg{border-radius:0 0 32px 32px;overflow:hidden}
 .phone::before{top:24%;height:14%}.phone::after{top:41%;height:8%}
 .scr{position:relative;width:100%;aspect-ratio:1206/2622;border-radius:calc(var(--pw) * .145);overflow:hidden;background:#f6f3ee}
 .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.lines{position:absolute;top:50%;translate:0 -50%;width:min(270px,22vw)}
-.lines.l{left:clamp(24px,8vw,140px)}
-.lines.r{right:clamp(24px,8vw,140px)}
+/* each column fills the space beside the phone, keeping --edge from the panel side and from the phone */
+.panel{--edge:clamp(24px,5vw,90px)}
+.lines{position:absolute;top:50%;translate:0 -50%;width:min(270px,calc((100% - var(--pw)) / 2 - 2 * var(--edge)))}
+.lines.l{right:calc(50% + var(--pw) / 2 + var(--edge))}
+.lines.r{left:calc(50% + var(--pw) / 2 + var(--edge))}
 .lines .ln{position:absolute;left:0;right:0;top:0;font-size:15px;line-height:1.55}
 .lines.l .ln{padding-left:16px}
 .lines.l .ln::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:2px;border-radius:2px;background:var(--ink);transform-origin:50% 0;transform:scaleY(var(--on,0))}
@@ -391,13 +393,16 @@ const lines = STEPS.map(([l, r, img], i) => {
   return { a, b, im, f: new Follow(i ? 0 : 1, 'default') };
 });
 const SP = new Follow(0, 'default'), stepF = new Follow(0, 'default');
-let step = 0;
+let step = 0, gapY = 120;
 function sizePhone() {
   const ph = $('#panel').clientHeight, small = innerWidth < 760;
   // phones: the heading sits at 104-150px and the caption fills the bottom ~100px, so the phone lives between them
-  const pw = Math.min(small ? 200 : 290, (ph - (small ? 270 : 80)) / 2.13);
-  $('#phone').style.setProperty('--pw', pw + 'px');
+  // desktop: also cap by width so both text columns keep at least ~150px beside the phone
+  const pw = Math.min(small ? 200 : 290, (ph - (small ? 270 : 80)) / 2.13, small ? 1e9 : $('#panel').clientWidth * .3);
+  $('#panel').style.setProperty('--pw', pw + 'px');
   $('#phone').style.top = small ? (ph + 60) / 2 + 'px' : '';
+  // desktop: neighbouring captions sit one tallest-caption apart, so narrow columns never overlap
+  gapY = small ? 64 : Math.max(120, ...[...$('#L').children].map(e => e.offsetHeight + 28));
 }
 sizePhone(); addEventListener('resize', sizePhone);
 onFrame(t => {
@@ -411,7 +416,7 @@ onFrame(t => {
     const on = x.f.at(t);
     // the active line sits in the middle; its neighbours wait above and below, faded
     const off = (i - v);
-    x.a.style.transform = `translateY(${(off * (small ? 64 : 120)).toFixed(1)}px)`;
+    x.a.style.transform = `translateY(${(off * gapY).toFixed(1)}px)`;
     x.a.style.opacity = (small ? clamp(1 - Math.abs(off) * 1.4) : .22 + .78 * on).toFixed(3);
     x.a.style.color = on > .5 ? 'var(--ink)' : 'var(--soft)';
     x.a.style.setProperty('--on', on.toFixed(3));
