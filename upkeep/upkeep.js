@@ -1,6 +1,6 @@
 // shortcut: months are set for four-season climates (Michigan); add a "mild winters" switch if southern hosts ask.
 // Loops form endpoint (Loops → Forms → Settings). Empty = the email box stays hidden.
-const LOOPS_FORM = "";
+const LOOPS_FORM = "https://app.loops.so/api/newsletter-form/cmxnd20pr05w20kvt9howmvkj";
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
 // Month (0-11) for each yearly task, keyed "Type|task". Anything missing lands in its type's default month below.
