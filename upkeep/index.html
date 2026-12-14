@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free upkeep calendar for your rental or home · Heimark</title>
+<meta name="description" content="Tick what your rental or home has and get a free month-by-month upkeep calendar: filters, flushes, tune-ups and seasonal jobs. Print it or save it as a PDF.">
+<link rel="canonical" href="https://heimark.app/upkeep/">
+<link rel="icon" type="image/png" href="/assets/premise-symbol.png">
+<link rel="stylesheet" href="upkeep.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">Heimark</a>
+  <a class="chip-btn" href="https://apps.apple.com/us/app/heimark/id6835237127">Get the app <i>↗</i></a>
+</header>
+
+<main>
+<section class="intro">
+  <p class="tag">Free tool</p>
+  <h1 class="display">Your place's <em>whole year</em> of upkeep.</h1>
+  <p class="lede">Tick what it has. Get every filter, flush and tune-up, month by month, ready to print. The same schedule Heimark uses in the app.</p>
+</section>
+
+<section class="pick" aria-labelledby="pick-h">
+  <div class="pick-head">
+    <h2 id="pick-h" class="step"><span>1</span> What does it have?</h2>
+    <div class="presets" role="group" aria-label="Start from">
+      <span>Start from</span>
+      <button type="button" data-preset="cabin">Lake cabin</button>
+      <button type="button" data-preset="condo">Condo</button>
+      <button type="button" data-preset="house">Family house</button>
+      <button type="button" data-preset="none">Clear</button>
+    </div>
+  </div>
+  <label class="name">Call it <input id="name" maxlength="28" placeholder="The A-frame" autocomplete="off"></label>
+  <div id="groups"></div>
+</section>
+
+<section class="out" aria-labelledby="out-h">
+  <div class="out-head">
+    <div>
+      <h2 id="out-h" class="step"><span>2</span> <b id="title">Your year</b></h2>
+      <p id="sum" class="sum"></p>
+    </div>
+    <div class="actions">
+      <button type="button" id="print" class="chip-btn">Print or save PDF <i>⎙</i></button>
+      <button type="button" id="copy" class="chip-btn ghost">Copy link <i>⧉</i></button>
+    </div>
+  </div>
+  <div id="every" class="every"></div>
+  <ol id="months" class="months"></ol>
+  <form id="mail" class="mail" hidden>
+    <div>
+      <h3>Get a heads-up each month</h3>
+      <p>One short email at the start of each month with the season's jobs. Unsubscribe anytime. <a href="/privacy">Privacy</a></p>
+    </div>
+    <div class="mail-row">
+      <label class="sr" for="mail-email">Email</label>
+      <input id="mail-email" type="email" name="email" required autocomplete="email" placeholder="you@email.com">
+      <button type="submit" class="chip-btn">Send it to me <i>→</i></button>
+    </div>
+    <p id="mail-msg" class="mail-msg" role="status"></p>
+  </form>
+  <p class="print-foot">Made free at heimark.app/upkeep · Heimark reminds you before each one is due.</p>
+</section>
+
+<section class="cta">
+  <h2 class="display">Never look at this page again.</h2>
+  <p>Add your place to Heimark and it plans this for you, reminds you a few days before each job, and keeps who did it and when. Free for one home and five appliances.</p>
+  <a class="btn" href="https://apps.apple.com/us/app/heimark/id6835237127">Download on the App Store <i>↗</i></a>
+</section>
+</main>
+
+<script>
+// Tasks come from the app's own templates (homehub_v2 v2_seed_maintenance_templates.sql). Hot tub is a host extra the app does not have yet.
+const DATA = {"Central Air Conditioner":[["Replace air filter","monthly","Dirty filters reduce airflow and increase energy costs"],["Annual AC tune-up","yearly","Prevents unexpected breakdowns and extends unit lifespan"],["Clean condenser coils","yearly","Clogged coils reduce cooling efficiency by up to 30%"],["Inspect refrigerant levels","yearly",null]],"Furnace":[["Replace air filter","monthly","Dirty filters reduce airflow and increase energy costs"],["Annual furnace inspection","yearly","Schedule before the heating season for reliable winter warmth"],["Clean burners and heat exchanger","yearly",null]],"Heat Pump":[["Replace air filter","monthly","Dirty filters reduce airflow and increase energy costs"],["Annual heat pump tune-up","yearly","Keeps both heating and cooling efficiency at peak"],["Clean indoor and outdoor coils","yearly",null]],"Boiler":[["Annual boiler service","yearly","A faulty boiler can be a carbon monoxide risk \u2014 service annually"],["Test pressure relief valve","yearly",null],["Bleed radiators","yearly","Trapped air reduces heating efficiency and causes cold spots"]],"Mini-Split":[["Clean air filters","monthly","Clean filters monthly to maintain efficiency and air quality"],["Annual professional service","yearly",null]],"Thermostat":[["Replace batteries","yearly","Dead batteries can cause heating or cooling failures"],["Calibrate temperature reading","yearly",null]],"Humidifier":[["Clean water reservoir","monthly","Standing water breeds mold and bacteria without regular cleaning"],["Replace water panel/evaporator pad","yearly",null]],"Air Purifier":[["Clean or replace pre-filter","monthly","A clogged pre-filter forces the HEPA filter to work harder"],["Replace HEPA filter","yearly","HEPA filters lose effectiveness after 12 months of use"]],"Water Heater":[["Flush sediment from tank","yearly","Sediment buildup reduces efficiency and shortens water heater life"],["Test pressure relief valve","yearly","A faulty relief valve is a safety hazard"],["Inspect anode rod","yearly","Replacing the anode rod can double the lifespan of your water heater"]],"Water Softener":[["Refill salt/potassium","monthly","Running out of salt lets hard water through and can damage appliances"],["Clean brine tank","yearly",null]],"Sump Pump":[["Test pump operation","monthly","Pour water into the pit to confirm the float switch triggers correctly"],["Clean sump pit","yearly",null],["Replace backup battery","yearly","Backup battery ensures pump works during power outages \u2014 when you need it most"]],"Garbage Disposal":[["Clean disposal unit","monthly","Ice cubes and citrus peels are an easy natural cleaning method"],["Inspect and sharpen blades","yearly",null]],"Irrigation System":[["Inspect sprinkler heads","monthly","Clogged or misaligned heads waste water and cause dry spots"],["Spring system startup","yearly",null],["Winterize irrigation system","yearly","Failing to winterize can cause pipes to burst in freezing temperatures"]],"Water Filter":[["Replace filter cartridge","monthly","An expired filter can allow contaminants back into your water"],["Sanitize filter housing","yearly",null]],"Electrical Panel":[["Annual panel inspection","yearly","Loose connections and corrosion are fire hazards \u2014 inspect annually"],["Test GFCI outlets","monthly","GFCI outlets can fail silently \u2014 test monthly for shock protection"]],"Generator":[["Monthly test run (30 min)","monthly","Running under load prevents fuel degradation and keeps seals lubricated"],["Change oil and filters","yearly",null],["Annual full service","yearly",null]],"Solar Panels":[["Clean solar panels","yearly","Dust and bird droppings can reduce output by up to 25%"],["Inspect mounting and wiring","yearly",null]],"EV Charger":[["Inspect cables and connectors","yearly",null]],"Smoke Detector":[["Test smoke alarm","monthly","Smoke detectors can fail silently \u2014 test monthly to stay protected"],["Replace batteries","yearly","Replace batteries annually even if the low-battery chirp hasn"]],"CO Detector":[["Test CO alarm","monthly","Carbon monoxide is odorless \u2014 a working detector is your only warning"],["Replace batteries","yearly",null]],"Refrigerator":[["Clean condenser coils","yearly","Dusty coils make the compressor work harder and shorten fridge life"],["Replace water filter","yearly","An old filter reduces ice and water quality"],["Check and clean door seals","yearly","Worn seals let cold air escape and raise energy bills"]],"Dishwasher":[["Clean dishwasher filter","monthly","Prevents odors and keeps spray arms clear for a thorough clean"],["Run cleaning cycle","monthly","Use a dishwasher cleaner tablet to remove grease and limescale"],["Inspect spray arms","yearly",null]],"Washing Machine":[["Run drum cleaning cycle","monthly","Prevents mold and odors from building up inside the drum"],["Clean door seal and gasket","monthly","Mold in the gasket causes musty odors on clean clothes"],["Inspect inlet hoses","yearly","Burst washing machine hoses are a leading cause of home water damage"]],"Dryer":[["Clean lint trap","monthly","Lint buildup is a leading cause of dryer fires \u2014 clean every cycle"],["Clean dryer vent duct","yearly","A clogged vent duct is a serious fire hazard and increases drying time"],["Inspect exterior vent cap","yearly",null]],"Oven/Range":[["Clean oven interior","monthly","Baked-on grease can smoke and affect food flavor"],["Inspect burners and igniters","yearly",null],["Check oven door seal","yearly","A worn seal lets heat escape and extends cooking times"]],"Microwave":[["Clean interior and door seal","monthly","Food residue absorbs microwave energy and can cause sparking"],["Test turntable and door latch","yearly",null]],"Roof":[["Inspect roof for damage","yearly","Catching small issues early prevents costly water damage inside"],["Check and reseal flashing","yearly",null]],"Gutters":[["Clean gutters (spring)","yearly","Clogged gutters cause water to back up under the roof line"],["Clean gutters (fall)","yearly","Clear leaves before winter to prevent ice dam formation"],["Inspect for sagging/leaks","yearly",null]],"Garage Door":[["Test auto-reverse safety","monthly","Place a 2x4 under the door \u2014 it should reverse before closing fully"],["Lubricate springs and hinges","yearly","Regular lubrication prevents squeaking and extends spring life"],["Inspect weatherstripping","yearly",null]],"Driveway":[["Inspect and seal cracks","yearly","Water in unsealed cracks freezes and causes major cracking over time"],["Power wash driveway","yearly",null]],"Deck/Patio":[["Clean and inspect deck","yearly",null],["Seal or stain wood surfaces","yearly","Sealing protects wood from UV damage and moisture penetration"],["Check for rot and loose boards","yearly","Soft or spongy boards are a sign of rot and a safety hazard"]],"Fence":[["Inspect fence for damage","yearly",null],["Treat or seal wood fence","yearly","Annual sealing prevents rot and greatly extends the life of wood fencing"]],"Fireplace":[["Annual chimney sweep","yearly","Creosote buildup in the flue is a leading cause of chimney fires"],["Inspect damper and firebox","yearly",null]],"Ceiling Fan":[["Clean fan blades","monthly","Dust on blades reduces airflow and circulates allergens"],["Tighten screws and balance blades","yearly",null]],"Window/Door":[["Check and replace weatherstripping","yearly","Worn weatherstripping is one of the biggest causes of energy loss"],["Clean tracks and lubricate","yearly",null],["Inspect seals and caulking","yearly","Failed caulking lets in moisture and drafts \u2014 inspect and reapply annually"],["Schedule annual inspection","yearly",null]]};
+DATA["Hot Tub"] = [["Rinse the filter","monthly",null],["Drain, clean and refill","quarterly","Fresh water keeps guests' reviews clean too"],["Replace the filter","yearly",null],["Check the cover and straps","yearly",null]];
+</script>
+<script src="upkeep.js"></script>
+</body>
+</html>
