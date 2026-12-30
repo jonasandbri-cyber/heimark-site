@@ -48,16 +48,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--dot);outline-offset
 <div class="photo"><picture><source media="(min-width:700px)" srcset="/assets/night-moon-display.webp"><img src="/assets/invite-night.jpg" alt="A cabin at night with the lights on"></picture></div>
 <header><a class="logo" href="/">heimark<i></i></a></header>
 <main>
-<h1 data-rise>You’re<br>invited in.</h1>
+<h1 data-rise id="title">You’re<br>invited in.</h1>
 
 <div id="has-code" hidden>
-  <p data-rise=".06">Someone shared a home with you on Heimark.</p>
+  <p data-rise=".06" id="sub">Someone shared a home with you on Heimark.</p>
   <button class="tag" id="copy" type="button" data-rise=".12"><svg class="mark" viewBox="0 0 300 300" fill="currentColor" aria-hidden="true"><path d="M171.19,110.33c-24.77-2.59-48.28,17.27-39.75,43.61,2.64,10.89,12.49,17.56,23.04,19.37,18.92,4.82,36.57,1.54,42.74-17.98,7.49-18.94-5.43-42.05-25.49-44.92l-.54-.08ZM168.65,164.25c-9.29.25-22.47-.83-28.28-9.29-7.15-11.98.57-29.36,13.47-30.99,12.57-2.72,27.68-4.72,35.3,6.95,8.21,14.77-5.28,33.46-19.88,33.29l-.61.04Z"/><path d="M160.57,76.24c-18.49-3.39-37.52,5.82-49.96,19.82-7.63,8.08-15.24,16.69-19.12,27.03-7.05,19.13,2.87,40.17,11.17,57.65,14.9,28.09,49.67,30.95,78.02,29.73,22.99.62,38.72-12.94,45.71-34.27,5.76-17.67,15.41-37.03,5.64-53.9-8.22-13.92-21.93-23.64-35.99-31.14-12.08-6.14-22.81-12.44-35-14.85l-.47-.08ZM225.91,142.62c.72,19.39-7.54,40.89-23.67,53.06-9.89,7.72-22.63,6.66-34.26,4.76-18.36-2.4-43.39-1.42-53.52-20.62-2.79-5.16-4.37-11.05-5.71-16.8-2.63-11.77-5.34-24-3.93-35.57,1.12-12.3,9.55-22,19.47-28.64,12.27-8.51,25.64-16.07,40.13-14.63,14.44.84,29.27,11.59,40.64,22.21,11.67,10.67,19.52,21.01,20.8,35.71l.04.53Z"/><path d="M260.15,87.48c-15.07-27.4-38.24-33.33-64.32-45.78-33.58-17.44-61.19-8.38-90.27,12.42-11.91,9.17-20.38,21.48-31.01,31.67-12.63,11.97-24.4,27.14-26.51,44.51-3.11,29.82,7.73,67.41,25.77,91.15,17.73,22.46,56.47,34.79,84.22,29.59,10.23-2.03,20.23-5.14,30.58-6.81,22.51-3.05,41.4-5.08,51.95-27.62,11.62-21.36,15.02-45.3,19-68.84,3.91-19.55,13.36-41.25.89-59.82l-.28-.48ZM192.28,232.5c-12.97,2.1-25.6,6.78-39.01,8.73-51.6,6.06-80.26-29.52-95.39-74.67-8.26-21.43-11.16-36.07,2.86-54.49,13.9-21.39,32.27-39.37,54.06-52.7,18.23-12.71,41.01-19.69,62.79-12.83,14.56,4.3,29.58,9.47,42.77,16.84,11.68,7.31,23.12,17.02,31.83,28,11.42,14.75,3.82,34.38-.49,51.19-8.24,35.26-14.43,85.29-58.9,89.82l-.54.1Z"/><path d="M298.33,140.82c-5.24-54.35.14-84.43-50.74-118.51-16.34-10.03-37.97-11.7-57.21-15.98C149.31-.69,97.92-8.43,64.93,22.52c-10.57,11.25-19.11,24.19-29.37,35.74C17.87,79.55,4.91,105.93.96,133.44c-3.51,16.66,3.11,32.23,11.83,46.09,6.19,10.86,10.98,22.71,18.49,32.4,7.2,9.57,16.57,17.16,24.31,26.27,7.59,8.77,13.87,18.6,22.39,26.56,14.9,13.54,33.36,23.8,52.13,30.71,54.26,18.05,106.36-21.26,144.63-55.95,28.63-23.92,26.6-64.33,23.62-98.14l-.05-.55ZM163.16,290.93c-28.12,3.12-49.41-19.01-72.02-32.7-12.99-8.84-27.47-16.6-37.66-28.51-9.74-11.9-17.92-25.01-27.26-37.25-10.25-14.15-19.06-33.24-18.01-49.8,2.46-31.37,21.46-58.39,40.62-82.53,11.09-13.12,19.93-28.76,35.8-36.14,36.33-15.63,76.44-9.32,114.52-7.3,18.39,2.08,37.04,6.92,51.77,17.5,13.16,11.19,23.51,27.23,29.97,43.11,3.59,10,3.72,21.07,4.6,31.86.72,9.23,2.28,18.38,3.43,26.92,2.71,21.63,3.18,44.8.19,66.59-1.32,8.35-4.27,16.37-9.59,22.96-26.11,27.88-77.73,60.63-115.81,65.26l-.54.05Z"/></svg><span>Your code<b id="code"></b></span><em id="copied" aria-live="polite">Copy</em></button>
   <div data-rise=".18">
     <a class="btn" id="open">Open in Heimark</a>
     <a class="btn ghost" href="https://apps.apple.com/us/app/heimark/id6835237127">Get the app, free</a>
   </div>
-  <p class="small">New here? Get the app and sign in, then tap your invite link again. <a id="open-lab">Testing Heimark Lab?</a></p>
+  <p class="small">New here? <span id="how">Get the app and sign in, then tap your invite link again.</span> <a id="open-lab">Testing Heimark Lab?</a></p>
 </div>
 
 <div id="no-code" hidden>
@@ -66,11 +66,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--dot);outline-offset
 </main>
 <script>
 var c = (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase();
+var clean = new URLSearchParams(location.search).get('clean') === '1' ? '&clean=1' : '';
 var $ = function (id) { return document.getElementById(id); };
+if (clean) {
+  $('title').innerHTML = 'You’re invited<br>to clean.';
+  $('title').style.fontSize = 'clamp(40px,12vw,56px)';
+  $('sub').textContent = 'Get your cleans, checklists and schedule on Heimark. It’s free.';
+  $('how').textContent = 'Get the app, then tap your invite link again.';
+}
 if (/^[A-Z0-9]{6}$/.test(c)) {
   $('code').textContent = c;
-  $('open').href = 'heimark://join?code=' + c;
-  $('open-lab').href = 'heimarklab://join?code=' + c;
+  $('open').href = 'heimark://join?code=' + c + clean;
+  $('open-lab').href = 'heimarklab://join?code=' + c + clean;
   $('has-code').hidden = false;
   $('copy').onclick = function () {
     navigator.clipboard.writeText(c).then(function () { $('copied').textContent = 'Copied'; }, function () {});
